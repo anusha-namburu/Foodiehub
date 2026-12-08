@@ -111,7 +111,7 @@ const RestaurantCard = ({ restaurant }) => {
               )}
             </span>
           </div>
-          <span>Min. ₹${Math.round(restaurant.min_order)}</span>
+          <span>Min. ₹{Math.round(restaurant.min_order)}</span>
         </div>
       </div>
     </Link>
