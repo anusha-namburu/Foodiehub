@@ -50,13 +50,13 @@ const AdminDashboardPage = () => {
   const [newRestaurant, setNewRestaurant] = useState({
     name: '',
     description: '',
-    cuisine_type: 'Italian, Pizza',
+    cuisine_type: 'Andhra, Biryani',
     image_url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&fit=crop',
-    address: '123 Market St, San Francisco',
+    address: 'Brodipet Main Road, Guntur, AP',
     rating: 4.8,
     delivery_time_min: 25,
-    delivery_fee: 2.99,
-    min_order: 10.0,
+    delivery_fee: 30,
+    min_order: 149,
   });
 
   const [newFood, setNewFood] = useState({
@@ -64,7 +64,7 @@ const AdminDashboardPage = () => {
     category_id: '',
     name: '',
     description: '',
-    price: 14.99,
+    price: 199,
     discounted_price: '',
     image_url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&fit=crop',
     is_veg: true,
@@ -79,8 +79,8 @@ const AdminDashboardPage = () => {
     description: '',
     discount_type: 'percentage',
     discount_value: 20,
-    min_order_amount: 25,
-    max_discount: 10,
+    min_order_amount: 199,
+    max_discount: 100,
   });
 
   const [newCategory, setNewCategory] = useState({
@@ -579,7 +579,7 @@ const AdminDashboardPage = () => {
                     <input
                       type="text"
                       required
-                      placeholder="Italian, Pizza, Pasta"
+                      placeholder="Biryani, Andhra, Tiffins"
                       value={newRestaurant.cuisine_type}
                       onChange={(e) => setNewRestaurant({ ...newRestaurant, cuisine_type: e.target.value })}
                       className="w-full p-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200"
@@ -1072,7 +1072,7 @@ const AdminDashboardPage = () => {
                     className="p-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200"
                   >
                     <option value="percentage">Percentage (%)</option>
-                    <option value="fixed">Fixed Amount ($)</option>
+                    <option value="fixed">Fixed Amount (₹)</option>
                   </select>
                   <input
                     type="number"
@@ -1088,14 +1088,14 @@ const AdminDashboardPage = () => {
                   <input
                     type="text"
                     required
-                    placeholder="Description (e.g. 30% off orders above $20)"
+                    placeholder="Description (e.g. 30% off orders above ₹299)"
                     value={newCoupon.description}
                     onChange={(e) => setNewCoupon({ ...newCoupon, description: e.target.value })}
                     className="p-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200"
                   />
                   <input
                     type="number"
-                    placeholder="Min Order Amount ($)"
+                    placeholder="Min Order Amount (₹)"
                     value={newCoupon.min_order_amount}
                     onChange={(e) => setNewCoupon({ ...newCoupon, min_order_amount: e.target.value })}
                     className="p-2.5 text-xs rounded-xl bg-stone-50 border border-stone-200"
@@ -1141,7 +1141,7 @@ const AdminDashboardPage = () => {
                     </button>
                   </div>
                   <div className="text-[11px] text-stone-600 pt-2 border-t border-stone-100">
-                    Min order: ${c.min_order_amount} • {c.discount_type === 'percentage' ? `${c.discount_value}% off` : `$${c.discount_value} off`}
+                    Min order: ₹{c.min_order_amount} • {c.discount_type === 'percentage' ? `${c.discount_value}% off` : `₹${c.discount_value} off`}
                   </div>
                 </div>
               ))}
@@ -1179,7 +1179,7 @@ const AdminDashboardPage = () => {
                         {c.order_count || 0} orders
                       </td>
                       <td className="py-3 px-3 font-bold text-emerald-600">
-                        ${(c.total_spent || 0).toFixed(2)}
+                        ₹{Math.round(c.total_spent || 0)}
                       </td>
                       <td className="py-3 px-3 text-stone-600 text-[11px]">
                         {c.created_at?.split('T')[0]}
