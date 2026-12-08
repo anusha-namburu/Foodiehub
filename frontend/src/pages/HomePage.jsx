@@ -94,7 +94,7 @@ const HomePage = () => {
               </h1>
 
               <p className="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
-                Craving artisanal woodfired pizza, juicy smash burgers, or fresh nigiri sushi? Order from top-rated neighbourhood culinary kitchens in minutes.
+                Craving fiery Guntur Gongura Dum Biryani, crispy Ghee Karam Dosa, or warm Belgian waffles? Order from Guntur's iconic neighbourhood kitchens in minutes.
               </p>
 
               {/* Main Search Bar */}
@@ -103,7 +103,7 @@ const HomePage = () => {
                   <Search className="w-5 h-5 text-stone-600" />
                   <input
                     type="text"
-                    placeholder="Search dishes, burgers, pizza, sushi..."
+                    placeholder="Search biryani, dosa, tiffins, waffles..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full px-3 py-2 text-sm text-stone-800 placeholder:text-stone-600 focus:outline-none"
