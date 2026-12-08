@@ -61,7 +61,7 @@ const OffersPage = () => {
             <div className="space-y-1">
               <h3 className="text-lg font-black text-stone-900">{coupon.description}</h3>
               <p className="text-xs text-stone-600">
-                Minimum order amount of ₹${Math.round(coupon.min_order_amount)} required.
+                Minimum order amount of ₹{Math.round(coupon.min_order_amount)} required.
               </p>
             </div>
 
