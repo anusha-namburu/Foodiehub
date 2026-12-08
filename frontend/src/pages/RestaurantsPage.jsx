@@ -26,13 +26,13 @@ const RestaurantsPage = () => {
     restaurantAPI.getCuisines().then((res) => {
       if (res.success && res.cuisines?.length > 0) {
         const filtered = res.cuisines.filter((c) => c !== 'Drinks' && c !== 'Drinks & Beverages');
-        const unique = Array.from(new Set(['All', 'Waffles', 'Smoothies', ...filtered]));
+        const unique = Array.from(new Set(['All', 'Biryani', 'Tiffins', 'Waffles', ...filtered]));
         setCuisines(unique);
       } else {
-        setCuisines(['All', 'Waffles', 'Biryani', 'Andhra', 'Tiffins', 'Smoothies', 'Pizza', 'Burgers', 'Snacks', 'Meals']);
+        setCuisines(['All', 'Biryani', 'Andhra', 'Tiffins', 'Meals', 'Waffles', 'Snacks', 'Tandoori', 'Lassi']);
       }
     }).catch(() => {
-      setCuisines(['All', 'Waffles', 'Biryani', 'Andhra', 'Tiffins', 'Smoothies', 'Pizza', 'Burgers', 'Snacks', 'Meals']);
+      setCuisines(['All', 'Biryani', 'Andhra', 'Tiffins', 'Meals', 'Waffles', 'Snacks', 'Tandoori', 'Lassi']);
     });
   }, []);
 
